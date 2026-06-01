@@ -16,7 +16,7 @@ func (r *Repository[T]) Create(entity *T) error {
 	return r.db.Create(entity).Error
 }
 
-func (r *Repository[T]) FindOne(filter any) (*T, error) {
+func (r *Repository[T]) FindOne(filter interface{}) (*T, error) {
 	var result T
 	if err := r.db.Where(filter).First(&result).Error; err != nil {
 		return nil, err
@@ -32,7 +32,7 @@ func (r *Repository[T]) FindByID(id any) (*T, error) {
 	return &result, nil
 }
 
-func (r *Repository[T]) FindAll(filter any) ([]T, error) {
+func (r *Repository[T]) FindAll(filter interface{}) ([]T, error) {
 	var results []T
 	if err := r.db.Where(filter).Find(&results).Error; err != nil {
 		return nil, err
@@ -41,7 +41,7 @@ func (r *Repository[T]) FindAll(filter any) ([]T, error) {
 }
 
 // UpdateOne updates the first record matching filter with the fields in entity.
-func (r *Repository[T]) UpdateOne(filter any, entity any) error {
+func (r *Repository[T]) UpdateOne(filter interface{}, entity interface{}) error {
 	var target T
 	if err := r.db.Where(filter).First(&target).Error; err != nil {
 		return err
@@ -50,7 +50,7 @@ func (r *Repository[T]) UpdateOne(filter any, entity any) error {
 }
 
 // UpdateByID updates the record with the given ID with the fields in entity.
-func (r *Repository[T]) UpdateByID(id any, entity any) error {
+func (r *Repository[T]) UpdateByID(id any, entity interface{}) error {
 	var target T
 	if err := r.db.First(&target, id).Error; err != nil {
 		return err
@@ -59,7 +59,7 @@ func (r *Repository[T]) UpdateByID(id any, entity any) error {
 }
 
 // BulkUpdate updates all records matching filter with the fields in entity.
-func (r *Repository[T]) BulkUpdate(filter any, entity any) error {
+func (r *Repository[T]) BulkUpdate(filter interface{}, entity interface{}) error {
 	var zero T
 	return r.db.Model(&zero).Where(filter).Updates(entity).Error
 }
